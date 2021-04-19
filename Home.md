@@ -1,1 +1,1 @@
-Welcome to the mobile-sim wiki!
+# [Installing](https://github.com/InstructoSoar/rosie/wiki/Philosophy)
