@@ -28,13 +28,34 @@ sudo make install
 export CLASSPATH=$CLASSPATH:/usr/local/share/java/lcm.jar
 ```
 
+
 # Soar
+To use Rosie, you first need to have Soar installed. Note that currently the only way to get python3 SML support is building from source (only required if you want to use Rosie's python interface). 
+
+**Option 1: Direct Download**    
+You can download a copy from [here](https://soar.eecs.umich.edu/Downloads). Extract it to the desired location, then set up the following environment variables:
+```
+# (Make sure that SOAR_HOME is set to the bin directory)
+export SOAR_HOME=$HOME/path/to/soar/bin
+export PYTHONPATH=$PYTHONPATH:$SOAR_HOME
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$SOAR_HOME
+export CLASSPATH=$CLASSPATH:$SOAR_HOME/java/sml.jar:$SOAR_HOME/SoarJavaDebugger.jar
+```
+
+**Option 2: Build from Source**    
+You need java and swig installed
+```
+git clone https://github.com/soargroup/soar
+cd soar
+python3 scons/scons.py all
+```
+Set the same environment variables as above, except that SOAR_HOME will be set to `soar/out`
 
 # Rosie
 The mobile simulator also depends on [Rosie](https://github.com/soargroup/rosie). See the installation instructions [here](https://github.com/soargroup/rosie/wiki). Make sure that `rosie/java/rosie.jar` is on the `$CLASSPATH`. 
 
 # Pysoarlib
-If you want to use the python SML agent, you will need the [pysoarlib library](https://github.com/amininger/pysoarlib). Simply clone `https://github.com/amininger/pysoarlib` and add the parent directory to the `$PYTHONPATH`. 
+If you want to use the python SML agent, you will need the [pysoarlib library](https://github.com/amininger/pysoarlib). Simply clone `https://github.com/amininger/pysoarlib` and add the parent directory to the `$PYTHONPATH`. Note that it requires the python3 SML library and SOAR_HOME to be included on the PYTHONPATH. 
 
 # April
 The [april robotics toolkit](https://april.eecs.umich.edu/software/java.html) contains the libraries used to create the mobile simulator. There is a copy of it included in the mobile-sim project. 
