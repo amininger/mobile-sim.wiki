@@ -1,1 +1,1 @@
-# [Installing](https://github.com/InstructoSoar/rosie/wiki/Philosophy)
+# [Installing](https://github.com/amininger/mobile-sim/wiki/Installing)
