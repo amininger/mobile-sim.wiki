@@ -1,0 +1,95 @@
+Instructions for installing the mobile simulator and its prerequisites. Note that this simulator has only been tested with Ubuntu linux distros, and is not likely to work on a non-linux OS.
+
+
+# LCM
+The first major dependency is lcm, below is a summary of the build instructions copied from [[here]](https://lcm-proj.github.io/build_instructions.html)
+
+**Required Packages:**
+* build-essential
+* libglib2.0-dev
+* cmake
+
+**Clone lcm**
+```
+git clone https://github.com/lcm-proj/lcm
+```
+
+**Build lcm**
+```
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+```
+
+**Environment Variables**
+```
+export CLASSPATH=$CLASSPATH:/usr/local/share/java/lcm.jar
+```
+
+# Soar
+
+# Rosie
+The mobile simulator also depends on [Rosie](https://github.com/soargroup/rosie). See the installation instructions [here](https://github.com/soargroup/rosie/wiki). Make sure that `rosie/java/rosie.jar` is on the `$CLASSPATH`. 
+
+# Pysoarlib
+If you want to use the python SML agent, you will need the [pysoarlib library](https://github.com/amininger/pysoarlib). Simply clone `https://github.com/amininger/pysoarlib` and add the parent directory to the `$PYTHONPATH`. 
+
+# April
+The [april robotics toolkit](https://april.eecs.umich.edu/software/java.html) contains the libraries used to create the mobile simulator. There is a copy of it included in the mobile-sim project. 
+
+**Prerequisites:**
+* java (openjdk8 might be more stable than later versions)
+* ant
+* libglib2.0-dev
+* libgl1-mesa-dev
+* libdc1394-22-dev
+* libusb-1.0-0-dev
+* libpng-dev
+
+**Building:**
+To build, simply run `ant` inside the mobile-sim/april/java directory. 
+
+**Troubleshooting**
+1. `Error: jni_md.h: No such file or directory`
+
+Solution: java is looking for the jni_md.h file in the wrong place. If openjdk is installed in a place such as `/usr/lib/jvm/java-8-openjdk-amd64` then you want to create a symbolic link `include/jni_md.h` pointing to `include/linux/jni_md.h`:
+
+```
+sudo ln -s /usr/lib/jvm/java-8-openjdk-amd64/include/linux/jni_md.h /usr/lib/jvm/java-8-openjdk-amd64/include/jni_md.h
+```
+
+**Environment Variables:**    
+These are the environment variables recommended by the april documentation. Note that if you source `source-mobile-sim-env.sh` it will set these variables automatically
+
+```
+export APRIL_HOME=$HOME/path/to/april
+export CLASSPATH=$CLASSPATH:/usr/share/java/gluegen-rt.jar:/usr/local/share/java/lcm.jar:$APRIL_HOME/java/april.jar:./
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$APRIL_HOME/lib
+alias java='java -ea -server'
+```
+
+# mobile-sim
+```
+git clone https://github.com/amininger/mobile-sim
+cd mobile-sim/java
+ant
+```
+
+**!!! IMPORTANT !!!**    
+Go to `mobile-sim/config` and `cp robot.config robot.config.local`
+
+**Environment Variables:**    
+If you set the `$MOBILE_SIM_HOME` environment variable to the mobile-sim directory and have your bash profile source the `source-mobile-sim-env.sh` file, it will set up classpath and pythonpath variables and adds several commands to make working with the mobile simulator easier.
+
+```
+export MOBILE_SIM_HOME=$HOME/path/to/mobile-sim
+source $MOBILE_SIM_HOME/source-mobile-sim-env.sh
+```
+
+Sourcing this file adds the following terminal commands:
+
+`build_mobile_sim` - will run the ant build script to build the jar    
+`run_mobile_sim [world-file]` - will launch the simulator with the given world file in $MOBILE_SIM_HOME/worlds (will autocomplete)  
+`print_perceived_objects` - If the simulator is running, prints out the id's of all currently visible objects (-h for more options)
